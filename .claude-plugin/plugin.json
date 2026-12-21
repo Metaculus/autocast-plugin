@@ -18,7 +18,7 @@
     "metaculus"
   ],
   "displayName": "Autocast",
-  "icon": "./assets/icon.svg",
+  "icon": "./assets/icon-circle.svg",
   "license": "BSD-2-Clause",
   "supportUrl": "https://autocast.metaculus.com/support",
   "privacyPolicyUrl": "https://www.metaculus.com/privacy-policy/",
