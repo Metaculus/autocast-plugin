@@ -1,0 +1,95 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "autocast",
+  "version": "0.1.0",
+  "description": "Autocast is an AI forecasting agent by Metaculus. Ask any question about the future. Independent forecasters research it and return a calibrated probability with the reasoning behind it.",
+  "author": {
+    "name": "Metaculus",
+    "email": "autocast@metaculus.com",
+    "url": "https://www.metaculus.com"
+  },
+  "homepage": "https://autocast.metaculus.com",
+  "repository": "https://github.com/Metaculus/autocast-plugin",
+  "keywords": [
+    "forecasting",
+    "forecast",
+    "prediction",
+    "probability",
+    "decision-making",
+    "metaculus"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Autocast",
+        "shortDescription": "Instantly forecast the future",
+        "longDescription": "Autocast is an AI forecasting agent by Metaculus. Ask any question about the future. Independent forecasters research it and return a calibrated probability with the reasoning behind it.\n\nYour assistant knows the decision you're making. It helps frame the question, asks sharper clarifying questions, and can research first. It runs the forecast in the background, tells you when it's ready, and walks through the reasoning with you. It also notices when a forecast would help, and suggests one.\n\nQuestions are private by default. Share one with a link when you choose.\n\nBuilt on forecasting infrastructure with a public, scored track record.",
+        "developerName": "Metaculus",
+        "category": "Data & Analytics",
+        "websiteURL": "https://autocast.metaculus.com",
+        "supportURL": "https://autocast.metaculus.com/support",
+        "privacyPolicyURL": "https://www.metaculus.com/privacy-policy/",
+        "termsOfServiceURL": "https://www.metaculus.com/terms-of-use/",
+        "defaultPrompt": [
+          "Will it rain on our wedding day next month? We're deciding whether to rent a tent.",
+          "What are the chances our permit clears before construction season?",
+          "We're deciding whether to renew the lease. How likely is it that our headcount doubles within 18 months?"
+        ],
+        "composerIcon": "./assets/icon.svg",
+        "composerIconDark": "./assets/icon-dark.svg",
+        "logo": "./assets/icon.svg",
+        "logoDark": "./assets/icon-dark.svg"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Draft a question",
+              "prompt": "Will Google release Gemini 5 by the end of 2027?",
+              "tools_triggered": "draft_question",
+              "expected_behavior": "The assistant shows a precise version of the question and asks the user to confirm it. It may ask one short clarifying question first. No forecast starts and nothing is charged."
+            },
+            {
+              "description": "Run a forecast",
+              "prompt": "Forecast this exactly as written: Will humans land on the Moon before January 1, 2029?",
+              "tools_triggered": "draft_question, forecast, get_forecast",
+              "expected_behavior": "The assistant shows the question and asks the user to confirm. After the reply \"Yes, run it.\", it starts the forecast, shows live progress and gives the link to the result page. About four minutes later it reports a probability with the key factors and a link to the full reasoning and sources. The forecast takes $8 from the account's balance up front."
+            },
+            {
+              "description": "List questions",
+              "prompt": "What have I asked Autocast so far?",
+              "tools_triggered": "list_questions",
+              "expected_behavior": "The assistant lists the account's questions and drafts, newest first, with their status and links. The Moon landing question is among them."
+            },
+            {
+              "description": "Look up a finished forecast",
+              "prompt": "What did Autocast say about the Moon landing question, and why?",
+              "tools_triggered": "list_questions, get_question",
+              "expected_behavior": "The assistant gives the saved probability and a summary of the reasoning, with the link to the question. No new forecast starts and nothing is charged."
+            },
+            {
+              "description": "Check the account",
+              "prompt": "How much do I have left to spend on Autocast?",
+              "tools_triggered": "get_account",
+              "expected_behavior": "The assistant gives the remaining allowance in dollars, any extra credit, and the date the allowance ends."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A past event. It already happened, so there is nothing to forecast. The assistant answers directly and calls no Autocast tool.",
+              "prompt": "Who won the 2022 World Cup?"
+            },
+            {
+              "description": "An unrelated task. Nothing in it depends on an uncertain future outcome. The assistant writes the note and calls no Autocast tool.",
+              "prompt": "Write a short thank-you note to my team."
+            },
+            {
+              "description": "Access outside the signed-in account. Autocast only shows the signed-in user's own questions. The assistant says it can't see another person's forecasts.",
+              "prompt": "Show me the Autocast forecasts that jane@example.com ran."
+            }
+          ]
+        }
+      }
+    }
+  }
+}

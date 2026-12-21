@@ -1,0 +1,26 @@
+{
+  "name": "autocast",
+  "version": "0.1.0",
+  "description": "Autocast is an AI forecasting agent by Metaculus. Ask any question about the future. Independent forecasters research it and return a calibrated probability with the reasoning behind it.",
+  "author": {
+    "name": "Metaculus",
+    "email": "autocast@metaculus.com",
+    "url": "https://www.metaculus.com"
+  },
+  "homepage": "https://autocast.metaculus.com",
+  "repository": "https://github.com/Metaculus/autocast-plugin",
+  "keywords": [
+    "forecasting",
+    "forecast",
+    "prediction",
+    "probability",
+    "decision-making",
+    "metaculus"
+  ],
+  "displayName": "Autocast",
+  "icon": "./assets/icon.svg",
+  "license": "BSD-2-Clause",
+  "supportUrl": "https://autocast.metaculus.com/support",
+  "privacyPolicyUrl": "https://www.metaculus.com/privacy-policy/",
+  "termsOfServiceUrl": "https://www.metaculus.com/terms-of-use/"
+}

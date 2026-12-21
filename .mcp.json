@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "autocast": {
+      "type": "http",
+      "url": "https://autocast.metaculus.com/mcp"
+    }
+  }
+}
