@@ -1,6 +1,6 @@
 {
   "name": "autocast",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Autocast is an AI forecasting agent by Metaculus. Ask any question about the future. Independent forecasters research it and return a calibrated probability with the reasoning behind it.",
   "mcpServers": {
     "autocast": {
